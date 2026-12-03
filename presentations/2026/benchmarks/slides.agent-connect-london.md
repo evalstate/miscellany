@@ -1,6 +1,6 @@
 ---
 theme: default
-title: Model × harness × alignment
+title: Benchmark × Evaluate × Train
 titleTemplate: "%s · fast-agent"
 colorSchema: light
 transition: none
@@ -17,7 +17,7 @@ drawings:
   persist: false
 ---
 
-<ChessAsciiIntro full scheme="amber" :titled="$clicks > 0" speaker="Shaun Smith" org="Hugging Face" event="Agent Connect London" date="3 December 2026" handle="evalstate" socials="stack">Model × harness × alignment</ChessAsciiIntro>
+<ChessAsciiIntro full scheme="amber" :titled="$clicks > 0" speaker="Shaun Smith" org="Hugging Face" event="Agent Connect London" date="3 December 2026" handle="evalstate" socials="stack">Benchmark × Evaluate × Train</ChessAsciiIntro>
 
 <!--
 Walk-in loop, about 55 seconds. Click to pause. Bottom right names the harness, model, step and date of what is on screen.
@@ -636,7 +636,7 @@ class: fa-tool-slide
 <div class="fa-tool">
 <div class="fa-tool-mark">
 <ToolMark top="atif-" bottom="scan" label="atif-scan" :size="185" />
-<img class="fa-qr-img" src="/fa/talk-qr.svg" alt="QR code for the talk's companion page of links" />
+<img class="fa-qr-img" src="/fa/london-talk-qr.svg" alt="QR code for the talk's companion page of links" />
 <p class="fa-tool-url">github.com/huggingface/atif-scan</p>
 </div>
 
@@ -661,7 +661,7 @@ Clock skew: integrity.timestamp_regression (a timestamp earlier than the one bef
 Allowances mark a finding as expected for that task (for example, network access is part of the task): shown, but left out of the score.
 The hunt server (atif_scan.review.inspect_server, --inspect-tool) is a read-only MCP server bound to one trajectory: trace_outline, read_steps, search_trace, read_step_segment. The tools take no paths, run nothing, and their output is masked and framed as untrusted. The default hunt engine is fast-agent; any MCP-capable CLI agent works.
 It never runs anything found in a trace. Detectors only see agent-authored text by default: messages, reasoning and tool-call arguments.
-The QR code points to the talk's companion page, https://evalstate-benchmarks-talk.static.hf.space: links to atif-scan, fast-agent, safeagents, the harness-adapters leaderboard, the annotated-trace Spaces and my socials. Scan it once before the talk.
+The QR code points to the talk's companion page, https://evalstate-benchmark-evaluate-train.static.hf.space: links to harness-adapters-at-scale, agentic-evals, hf-mcp-ptc-tools, atif-scan, fast-agent, safeagents, the harness-adapters leaderboard, the annotated-trace Spaces and my socials. Scan it once before the talk.
 -->
 
 ---
@@ -1010,6 +1010,123 @@ layout: section
 number: 7
 ---
 
+# Building an eval
+
+<!--
+Bridge from auditing public benchmarks (sections 3–6) to how we built our own evaluation loop when shipping Code Mode (?bouquet=codemode) for the Hugging Face MCP server — and why a fast, grounded eval is the exact step before RL (section 8).
+-->
+
+---
+clicks: 3
+---
+
+# Programmatic Tool Calling (Code Mode)
+
+<CodeModeAnim :stage="$clicks" />
+
+<Receipt n="1 trial of 80 (Qwen2.5 comparison)" date="20 Nov 2026" model="gpt-6.1-terra (medium)" harness="fast-agent 0.10.63" source="clean80 contested run, 119 tools connected · stage 1 is an unmeasured schematic" />
+
+<!--
+Introduce what "code mode" (programmatic tool calling, PTC) is in modern harnesses before talking about how we evaluated it:
+- Click 0 (schematic): Traditional direct tool calling sends all 119 connected tool schemas on every turn and burns one model turn per call.
+- Click 1: In code mode, the model sees 1 tool in context (exec_sandbox; tool definitions shrink 17.3 KB -> 4.2 KB, first request 3,873 -> 1,447 tokens, -62%). It calls search_tools() inside the sandbox and gets 10 typed function stubs back (95% first-search hit rate on clean80, median rank 1).
+- Click 2: One Python script uses asyncio.gather() to run 5 Hub calls in parallel (2.26 s) and prints a single result back. (Caveat from stats.json: do NOT claim overall wall-clock is faster than legacy tools; median per prompt was 38s legacy vs 41s code mode on Sol.)
+- Click 3: 3 model calls, 6 tool calls across 2 scripts, 1 of 119 definitions in context. Across clean80 on gpt-6.2-sol: 48/60 vs 40/60 (80% vs 66%) like-for-like, and 63/80 vs 43/80 (78% vs 53%) on the full 80-prompt suite.
+-->
+
+---
+title: "From multiplexers to 53 typed tools"
+class: fa-launch-desk-slide
+footer: false
+---
+
+<PtcSpaceDesk heading="From multiplexers to 53 typed tools" />
+
+<!--
+Public interactive companion: https://huggingface.co/spaces/evalstate/hf-mcp-ptc-tools (?bouquet=codemode).
+- Dark petrol map of the real legacy -> capability -> typed-tool mapping (11 legacy tools -> 61 capabilities -> 53 typed functions, 137 links), gliding with subtle route pulses behind the summary card.
+- Key architectural choices:
+  1. Split CLI-in-JSON multiplexers (hf_fs had a 3,324-char description) into typed composable functions (37 anonymous, 40 read token, 53 write token; 57 at launch).
+  2. Composable hf:// URIs: a static checker using the real argument parsers verified 68 of 73 named producer->consumer hops verbatim and caught 8 bugs before PR #287 opened.
+  3. Shrank the write-token catalogue ~40% (234 KB -> 139 KB) by advertising compact depth-1 output schemas while validating full contracts server-side.
+-->
+
+---
+
+# Capture intent once, replay for $0
+
+<IntentReplayLoop />
+
+<Receipt n="339 v1 prompts (237 dev / 102 held-out) · 50 live tasks" date="31 Oct – 17 Nov 2026" model="gpt-6.1-sol · terra · luna" harness="Codex 0.166 · fx 0.0.16 · fast-agent 0.10.54" source="offline frozen-query replay · held-out vocab lightly shared" />
+
+<!--
+Salient lesson 1 & 2: Mine real user intent, freeze model search queries once, and replay edits deterministically for $0 — then verify end-to-end because discovery != completion.
+- Mined 460k production MCP calls to build 339 v1 prompts (267 reverse-inferred from logs + 72 hand-written), plus a 30-prompt hf_jobs benchmark (21 pass-preservation + 9 historical failure regressions scored by deterministic argument validators).
+- Extracted 4 real upstream client search engines into local JSON oracles (Codex JS array filter, Codex BM25, fx weighted BM25, OpenCode 2k-token signature budget, Claude Code exact select:name).
+- Captured each model's first-step query once, froze it, and ran seo_replay.py in ~60s at $0 LLM cost per description/schema tweak:
+  1. Keyword-stuffed server instructions hurt BM25 because Codex & fx append them to every tool; cutting them lifted Codex tool_search dev hits 23/28 -> 26/28 (82% -> 92%).
+  2. Stripping enum lists to plain strings dropped fx hits (Terra 272 -> 265) and was reverted — enums are search keywords. Adding real user words (list, card, gpu, license) lifted Codex held-out any@k 79.5% -> 91.0% (n=78).
+  3. Proxy metrics lie: on Early-50 (Codex Terra), enabling tool_search jumped top-5 exposure 6/50 -> 46/50, while live task completions moved 46/50 -> 45/50. Smaller models also went to web search first (Terra 57%, Luna 64%) before reading the catalogue.
+-->
+
+---
+
+# Smaller models skip search; fixes help
+
+<HarnessSearchChart />
+
+<Receipt n="316 v1 prompts (124 tools) · 78 held-out PTC · 50 live Early-50" date="3–17 Nov 2026" model="Opus/Haiku 5.5 · Sol · Terra · Luna" harness="Codex 0.166–0.169 · fx 0.0.16 · OpenCode 2.2.5 · Claude Code 2.1.317" />
+
+<!--
+Cross-harness discovery results from the tool-search evaluation (ARTICLE.md §3.2, §3.3, §5, §6, §9.3; REPORT.compare-rv2.md; REPORT.variants-rv2.md; REPORT.early50-local-2d42994f.discovery.md):
+- Left ("Smaller models don't use tool search"): Across 316 v1 prompts on the 124-tool realistic-v2 mix, smaller models fell sharply in every harness — and in Codex default (ALL_TOOLS JS filter), Terra and Luna jumped to web search first on 57% and 64% of prompts before ever reading the MCP catalogue (first-step exposure: Sol 74.4%, Terra 25.6%, Luna 15.8%; all figures rounded down on slide). In a 12-run spot check, 8/8 web-first runs never came back to MCP.
+- Right top (Codex fixes):
+  1. Codex added ranked BM25 tool_search in JS code mode (#51209) and stopped prepending server instructions ahead of tool descriptions (#57462). On the 50-prompt live PTC cohort (Early-50, Terra), ranked tool_search lifted top-5 first-list exposure from 12% (6/50) to 92% (46/50), and rank-1 hits from 2% (1/50) to 52% (26/50).
+  2. On the 124-tool mix (n=316), enabling tool_search lifted Terra from 25.6% to 40.5% overall (and 91% shown on the runs where it actually searched rather than going web-first).
+- Right bottom (Our SEO & schema tuning):
+  1. Grounded PTC description generation + frozen-query replay lifted Codex tool_search held-out any@k from 79.5% to 91.0% (n=78; note: small sample, flag-enabled search mode).
+  2. PR #283 (cutting shared server instructions to 84 chars + front-loading user query words: list, card, README, license, GPU, Gradio) lifted fx BM25 exposure across all three models: Luna 63.9% -> 75.9% (+12 pts), Terra 82.9% -> 88.6% (+5.7 pts), Sol 88.0% -> 91.8% (+3.8 pts). Caveat: vocabulary was mined across all v1 prompts including held-out.
+  3. Shrinking the 53-tool PTC catalogue 40% (234 KB -> 139 KB) lifted crowded Codex default 32.0% -> 35.8% and cut OpenCode HF signature cost from 32,026 to 23,186 estimated tokens.
+-->
+
+---
+
+# Four ways we broke our own eval
+
+<VerifierCalibration />
+
+<Receipt n="2,538 trials (18×141) · 120 blind · 592 neg" date="17 Nov – 3 Dec 2026" model="gpt-6.1-terra & luna" harness="fast-agent 0.10.65 · Codex 0.171 · opencode 2.3.2 · Harbor 0.26" />
+
+<!--
+Practitioner lessons from building our own eval — mapped directly to huggingface.co/blog/agentic-evals (Evijit, Ben Burtenshaw, Irene Solaiman, 23 Nov 2026) and openenv validate:
+1. Put every checked fact in the prompt: our first grader checked unstated phrasing, exact byte integers for GB shards, and verbatim PR titles — falsely failing 118 of 126 valid fail-everywhere trials (depressing pass rates to 77.3%). Fix: explicit, non-leaky acceptance checklist and output contract in instruction.md.
+2. Attack the grader with negative controls: loosening regexes jumped scores to 92.6% by passing partials and memory-only guesses (runs where web & shell never ran), and dev-audit tuning overfit (96% dev vs 68% blind). Fix: 592 negative controls (empty, abstention, cyclic donor answers, GitHub refusals, 28 semantic mutations) + atif-scan AST/lexer unpacking (pylit/jslit) + live-Hub observation grounding -> 0 / 592 false passes and 90.0% held-out blind agreement (108 / 120).
+3. Snapshot live state, quarantine drift: live Hub likes/discussions shifted mid-run and ambiguous rules blurred real deltas. Fix: freeze oracle_snapshot.json pre-run and triage all 141 prompts (quarantining 49 flaky/weakly grounded tasks -> 92 clean).
+4. Audit the container before the model: reading raw ATIF traces caught missing HF_TOKEN in our first hf CLI container (74 / 141 anonymous IP rate limits) and an earlier hidden 24-call cap hitting fast-agent alone (13 budget stops vs uncapped peers).
+Bonus stat if asked about distractor tools: once clean (v4), going from 53 -> 132 tools (+79 GitHub/Playwright/Cloudflare distractors) moved accuracy <= 3 pts and cost < 2% across all three clients (fast-agent 93% -> 95% $3.10, Codex 92% -> 91% $7.30, opencode 95% -> 92% $5.03).
+-->
+
+---
+
+# Live demo: 80 tasks on HF Jobs
+
+<SpeedrunDemo />
+
+<Receipt n="80 tasks (det80-speedrun) · 592 negative controls" date="3 Dec 2026" model="Haiku 5.5 · GPT-6 Luna" harness="fast-agent 0.10.78 · codex 0.173.0 · opencode-v2 2.4.3 · claude-code 2.1.334" source="Harbor 0.26 · hf-sandbox · atif-scan v4 verifier" />
+
+<!--
+Live demo cue (speedrun_dashboard.py / det80-speedrun-contested-ghcr on hf-sandbox at CONCURRENCY=80 — let the live run show the results!):
+1. Snapshot the Hub: capture live Hub API answers once into oracle_snapshot.json (inline facts + CSV primary keys) before trials launch, so moving download/like counts never corrupt grading.
+2. Fan out on HF Jobs: 80 Harbor sandboxes in parallel (ghcr.io/evalstate/hf-mcp-bench:0.10.78, 11,051 pre-compiled .pyc files -> 133–146 ms in-container CLI cold start), each with 119 tools connected (40 live HF MCP + 79 distractors: GitHub 46, Playwright 25, Cloudflare 8) and web search off.
+3. Scan & grade: atif-scan unpacks inner exec_sandbox scripts (pylit/jslit) across any harness and counts distractor calls; the Hub grounding gate verifies answers came from real MCP observations (0 / 592 false passes on negative controls); Oracle diff scores inline answers and CSV row F1 with 0 LLM judge calls.
+- Bridge straight to Section 8 (Reinforcement learning): once you have real user tasks in fast containers with a trace-grounded, zero-false-pass verifier, you already have an RL reward environment.
+-->
+
+---
+layout: section
+number: 8
+---
+
 # Reinforcement learning
 
 
@@ -1219,11 +1336,11 @@ layout: cover
 
 huggingface.co/evalstate · github.com/evalstate · x.com/evalstate
 
-Links: evalstate-benchmarks-talk.static.hf.space
+Links: evalstate-benchmark-evaluate-train.static.hf.space
 
 ::splash::
 
-<img class="fa-qr-big" src="/fa/talk-qr.svg" alt="QR code for the companion page of links" />
+<img class="fa-qr-big" src="/fa/london-talk-qr.svg" alt="QR code for the companion page of links" />
 
 ---
 layout: section

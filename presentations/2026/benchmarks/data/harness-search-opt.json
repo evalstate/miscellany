@@ -1,0 +1,152 @@
+{
+  "_provenance": "Verified from hf-mcp-tool-optimisations/tool-search/pipeline/{REPORT.compare-rv2.md,REPORT.variants-rv2.md,e2e/REPORT.early50-local-2d42994f.discovery.md} and tool-story/ARTICLE.md (\u00a73.2, \u00a73.3, \u00a75, \u00a79.3, Appendix D). All displayed percentages rounded down per fast-agent Forward brand rules.",
+  "harnesses": [
+    {
+      "name": "Claude Code",
+      "mechanism": "exact select:name",
+      "bars": [
+        {
+          "tier": "Opus 5.5",
+          "shown": 95,
+          "exact": 95.0,
+          "webFirst": 0,
+          "tone": "large"
+        },
+        {
+          "tier": "Haiku 5.5",
+          "shown": 58,
+          "exact": 58.0,
+          "webFirst": 4,
+          "tone": "small"
+        }
+      ]
+    },
+    {
+      "name": "fx",
+      "mechanism": "weighted BM25 (top 5)",
+      "bars": [
+        {
+          "tier": "Sol",
+          "shown": 88,
+          "exact": 88.0,
+          "webFirst": 0,
+          "tone": "large"
+        },
+        {
+          "tier": "Terra",
+          "shown": 82,
+          "exact": 82.9,
+          "webFirst": 0,
+          "tone": "mid"
+        },
+        {
+          "tier": "Luna",
+          "shown": 63,
+          "exact": 63.9,
+          "webFirst": 0,
+          "tone": "small"
+        }
+      ]
+    },
+    {
+      "name": "OpenCode",
+      "mechanism": "2k inline + search()",
+      "bars": [
+        {
+          "tier": "Sol",
+          "shown": 82,
+          "exact": 82.0,
+          "webFirst": 4,
+          "tone": "large"
+        },
+        {
+          "tier": "Terra",
+          "shown": 67,
+          "exact": 67.4,
+          "webFirst": 7,
+          "tone": "mid"
+        },
+        {
+          "tier": "Luna",
+          "shown": 48,
+          "exact": 48.4,
+          "webFirst": 11,
+          "tone": "small"
+        }
+      ]
+    },
+    {
+      "name": "Codex default",
+      "mechanism": "ALL_TOOLS JS filter",
+      "bars": [
+        {
+          "tier": "Sol",
+          "shown": 74,
+          "exact": 74.4,
+          "webFirst": 7,
+          "tone": "large"
+        },
+        {
+          "tier": "Terra",
+          "shown": 25,
+          "exact": 25.6,
+          "webFirst": 57,
+          "tone": "warn"
+        },
+        {
+          "tier": "Luna",
+          "shown": 15,
+          "exact": 15.8,
+          "webFirst": 64,
+          "tone": "warn"
+        }
+      ]
+    }
+  ],
+  "codexFixes": [
+    {
+      "label": "Codex PTC top-5",
+      "sub": "Terra \u00b7 n=50 \u00b7 ALL_TOOLS \u2192 ranked tool_search (#51209)",
+      "before": 12,
+      "after": 92,
+      "note": "6\u219246/50"
+    },
+    {
+      "label": "Codex Terra",
+      "sub": "124 tools \u00b7 n=316 \u00b7 + tool_search (91% when searching)",
+      "before": 25,
+      "after": 40,
+      "note": "+14 pts"
+    }
+  ],
+  "ourTweaks": [
+    {
+      "label": "Codex tool_search",
+      "sub": "PTC held-out any@k \u00b7 n=78 \u00b7 grounded descriptions",
+      "before": 79,
+      "after": 91,
+      "note": "+11 pts"
+    },
+    {
+      "label": "fx BM25 \u00b7 Luna",
+      "sub": "n=316 \u00b7 PR #283 (84-char instruction + user vocab)",
+      "before": 63,
+      "after": 75,
+      "note": "+12 pts"
+    },
+    {
+      "label": "fx BM25 \u00b7 Terra",
+      "sub": "n=316 \u00b7 PR #283 (list, card, README, license, GPU)",
+      "before": 82,
+      "after": 88,
+      "note": "+5 pts"
+    },
+    {
+      "label": "fx BM25 \u00b7 Sol",
+      "sub": "n=316 \u00b7 PR #283",
+      "before": 88,
+      "after": 91,
+      "note": "+3 pts"
+    }
+  ]
+}

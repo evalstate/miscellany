@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Benchmark × Evaluate × Train · links</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;900&family=Fraunces:opsz,wght,SOFT@9..144,900,100&family=DM+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+  :root { --ivory: #FFF7E8; --paper: #FFFCF4; --ivory-deep: #F4EAD5; --petrol: #082C34; --teal: #277C80; --amber: #FFB52E; --muted: rgba(8, 44, 52, 0.72); --line: rgba(8, 44, 52, 0.14); --disabled-ink: rgba(8, 44, 52, 0.46); --disabled-line: rgba(8, 44, 52, 0.28); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ivory); color: var(--petrol); font: 500 17px/1.5 Figtree, system-ui, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { margin: 0 0 6px; font: 900 44px/1 Fraunces, Georgia, serif; letter-spacing: -0.035em; font-variation-settings: "SOFT" 100; }
+  h2 { margin: 36px 0 10px; font: 900 26px/1.1 Fraunces, Georgia, serif; letter-spacing: -0.035em; font-variation-settings: "SOFT" 100; }
+  p { margin: 0 0 8px; }
+  .who { color: var(--muted); }
+  .who img { width: 22px; height: 22px; vertical-align: -5px; margin-right: 4px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  li a { display: block; padding: 14px 18px; border: 2px solid var(--petrol); border-radius: 14px; background: var(--paper); color: var(--petrol); text-decoration: none; }
+  li a:hover, li a:focus-visible { background: var(--amber); outline: 3px solid var(--teal); outline-offset: 2px; }
+  li b { display: block; font-weight: 900; font-size: 19px; }
+  li span { display: block; color: var(--muted); font-size: 15px; }
+  li code { font: 500 12px "DM Mono", ui-monospace, monospace; color: var(--teal); word-break: break-all; }
+  .slides-unpublished h2 { color: var(--disabled-ink); }
+  .card-disabled { display: block; padding: 14px 18px; border: 2px dashed var(--disabled-line); border-radius: 14px; background: rgba(8, 44, 52, 0.04); color: var(--disabled-ink); cursor: not-allowed; user-select: none; }
+  .card-disabled b, .card-disabled span, .card-disabled code { color: var(--disabled-ink); }
+  .row { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 560px) { .row { grid-template-columns: 1fr; } h1 { font-size: 36px; } }
+  footer { margin-top: 40px; padding-top: 12px; border-top: 2px solid var(--line); color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Benchmark × Evaluate × Train</h1>
+  <p class="who"><img src="hf-logo.svg" alt="" />Shaun Smith, Hugging Face · Agent Connect London · 3 December 2026</p>
+
+  <section class="slides-unpublished" aria-label="Slides (not published yet)">
+    <h2>The slides</h2>
+    <ul>
+      <li>
+        <div class="card-disabled" aria-disabled="true">
+          <b>Benchmark × Evaluate × Train: the slides (not published yet)</b>
+          <span>The browser deck will go live here once published after the talk.</span>
+          <code>evalstate-presentations.static.hf.space/2026/agent-connect-london</code>
+        </div>
+        <!-- Uncomment and remove .slides-unpublished / .card-disabled once published:
+        <a href="https://evalstate-presentations.static.hf.space/2026/agent-connect-london/index.html"><b>Benchmark × Evaluate × Train: the slides</b><span>The deck as presented, in the browser. Arrow keys to move.</span><code>evalstate-presentations.static.hf.space/2026/agent-connect-london</code></a>
+        -->
+      </li>
+    </ul>
+  </section>
+
+  <h2>Find me</h2>
+  <ul class="row">
+    <li><a href="https://huggingface.co/evalstate"><b>Hugging Face</b><code>huggingface.co/evalstate</code></a></li>
+    <li><a href="https://github.com/evalstate"><b>GitHub</b><code>github.com/evalstate</code></a></li>
+    <li><a href="https://x.com/evalstate"><b>X</b><code>x.com/evalstate</code></a></li>
+  </ul>
+
+  <h2>Writing</h2>
+  <ul>
+    <li><a href="https://huggingface.co/blog/harness-adapters-at-scale"><b>Introducing harness adapters</b><span>Adapt your model to your harness with RL (LoRA + AsyncGRPO) on validated tasks to improve accuracy, token use and cost.</span><code>huggingface.co/blog/harness-adapters-at-scale</code></a></li>
+    <li><a href="https://huggingface.co/blog/agentic-evals"><b>How to build and maintain an agentic evaluation</b><span>Tasks, environments, harnesses, verifiers, oracle/no-op/shortcut checks and reading traces.</span><code>huggingface.co/blog/agentic-evals</code></a></li>
+  </ul>
+
+  <h2>Annotated traces</h2>
+  <p class="who">Public benchmark runs, trial by trial, scanned with atif-scan. Findings are review candidates, not verdicts.</p>
+  <ul>
+    <li><a href="https://evalstate-tb21-annotated.static.hf.space/index.html"><b>Terminal-Bench 2.1 leaderboard</b><span>The main leaderboard's rows.</span><code>evalstate-tb21-annotated.static.hf.space</code></a></li>
+    <li><a href="https://evalstate-tb21-submissions-annotated.static.hf.space"><b>Terminal-Bench 2.1 submissions</b><span>Pull-request submissions.</span><code>evalstate-tb21-submissions-annotated.static.hf.space</code></a></li>
+    <li><a href="https://evalstate-tb21-fast-agent-annotated.static.hf.space"><b>Terminal-Bench 2.1 fast-agent runs</b><span>Our own published fast-agent runs.</span><code>evalstate-tb21-fast-agent-annotated.static.hf.space</code></a></li>
+    <li><a href="https://evalstate-deepswe-annotated.static.hf.space"><b>DeepSWE 1.1</b><span>Datacurve's public DeepSWE runs.</span><code>evalstate-deepswe-annotated.static.hf.space</code></a></li>
+  </ul>
+
+  <h2>Tools, evals and training</h2>
+  <ul>
+    <li><a href="https://huggingface.co/spaces/evalstate/hf-mcp-ptc-tools"><b>Hugging Face MCP PTC tools</b><span>Interactive map decomposing 11 multiplexed MCP endpoints into 53 typed tools for Programmatic Tool Calling.</span><code>huggingface.co/spaces/evalstate/hf-mcp-ptc-tools</code></a></li>
+    <li><a href="https://github.com/huggingface/atif-scan"><b>atif-scan</b><span>Reads agent traces offline and flags steps for review: lookups, lures, side channels, integrity gaps.</span><code>github.com/huggingface/atif-scan</code></a></li>
+    <li><a href="https://fast-agent.ai"><b>fast-agent</b><span>The harness behind most of the traces and Code Mode runs in the talk. Writes ATIF traces natively.</span><code>fast-agent.ai</code></a></li>
+    <li><a href="https://github.com/huggingface/safeagents"><b>safeagents</b><span>A check before every tool call, between the harness and the model.</span><code>github.com/huggingface/safeagents</code></a></li>
+    <li><a href="https://harness-hub-harness-adapters-rl.hf.space/"><b>Harness adapters: live training leaderboard</b><span>One LoRA adapter per model and harness, with reward, pass rate and tool-call checks.</span><code>harness-hub-harness-adapters-rl.hf.space</code></a></li>
+    <li><a href="https://huggingface.co/harness-hub/Inkling-2-Mini-hermes-adapted"><b>Inkling-2-Mini Hermes adapter</b><span>Open-weight LoRA adapter trained on validated Harbor tasks with Hermes Agent.</span><code>huggingface.co/harness-hub/Inkling-2-Mini-hermes-adapted</code></a></li>
+  </ul>
+
+  <footer>Companion page for the talk. Links only.</footer>
+</main>
+</body>
+</html>
