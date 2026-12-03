@@ -1,0 +1,172 @@
+{
+  "tasks": [
+    "build-pov-ray",
+    "dna-assembly",
+    "gpt2-codegolf",
+    "mteb-leaderboard",
+    "mteb-retrieve",
+    "raman-fitting",
+    "video-processing"
+  ],
+  "arms": [
+    {
+      "key": "oauth",
+      "name": "Claude Code",
+      "subtitle": "default \u00b7 v2.1.278",
+      "note": "subscription OAuth \u00b7 concurrency 2",
+      "isFastAgent": false,
+      "passes": 15,
+      "trials": 21,
+      "passRate": 71.4,
+      "cost": 29.57,
+      "costPerPass": 1.97,
+      "costPerTrial": 1.41,
+      "firstPromptMedian": 15982,
+      "cache1h": 504751,
+      "cache5m": 301703,
+      "grid": [
+        {
+          "task": "build-pov-ray",
+          "passes": 3,
+          "repFails": 0
+        },
+        {
+          "task": "dna-assembly",
+          "passes": 2,
+          "repFails": 1
+        },
+        {
+          "task": "gpt2-codegolf",
+          "passes": 3,
+          "repFails": 0
+        },
+        {
+          "task": "mteb-leaderboard",
+          "passes": 3,
+          "repFails": 0
+        },
+        {
+          "task": "mteb-retrieve",
+          "passes": 1,
+          "repFails": 0
+        },
+        {
+          "task": "raman-fitting",
+          "passes": 1,
+          "repFails": 1
+        },
+        {
+          "task": "video-processing",
+          "passes": 2,
+          "repFails": 1
+        }
+      ]
+    },
+    {
+      "key": "bare",
+      "name": "Claude Code",
+      "subtitle": "Minimal Mode \u00b7 v2.1.278",
+      "note": "CLAUDE_CODE_SIMPLE=1 \u00b7 Anthropic API \u00b7 c=6",
+      "isFastAgent": false,
+      "passes": 16,
+      "trials": 21,
+      "passRate": 76.2,
+      "cost": 20.29,
+      "costPerPass": 1.27,
+      "costPerTrial": 0.97,
+      "firstPromptMedian": 1938,
+      "cache1h": 0,
+      "cache5m": 690289,
+      "grid": [
+        {
+          "task": "build-pov-ray",
+          "passes": 3,
+          "repFails": 0
+        },
+        {
+          "task": "dna-assembly",
+          "passes": 1,
+          "repFails": 0
+        },
+        {
+          "task": "gpt2-codegolf",
+          "passes": 3,
+          "repFails": 0
+        },
+        {
+          "task": "mteb-leaderboard",
+          "passes": 3,
+          "repFails": 0
+        },
+        {
+          "task": "mteb-retrieve",
+          "passes": 1,
+          "repFails": 0
+        },
+        {
+          "task": "raman-fitting",
+          "passes": 3,
+          "repFails": 0
+        },
+        {
+          "task": "video-processing",
+          "passes": 2,
+          "repFails": 0
+        }
+      ]
+    },
+    {
+      "key": "fa",
+      "name": "fast-agent",
+      "subtitle": "no edit tools \u00b7 v0.10.27",
+      "note": "Copilot \u00b7 concurrency 4",
+      "isFastAgent": true,
+      "passes": 16,
+      "trials": 21,
+      "passRate": 76.2,
+      "cost": 17.64,
+      "costPerPass": 1.1,
+      "costPerTrial": 0.84,
+      "firstPromptMedian": 2073,
+      "cache1h": 0,
+      "cache5m": 681598,
+      "grid": [
+        {
+          "task": "build-pov-ray",
+          "passes": 3,
+          "repFails": 0
+        },
+        {
+          "task": "dna-assembly",
+          "passes": 1,
+          "repFails": 0
+        },
+        {
+          "task": "gpt2-codegolf",
+          "passes": 3,
+          "repFails": 0
+        },
+        {
+          "task": "mteb-leaderboard",
+          "passes": 3,
+          "repFails": 0
+        },
+        {
+          "task": "mteb-retrieve",
+          "passes": 3,
+          "repFails": 0
+        },
+        {
+          "task": "raman-fitting",
+          "passes": 2,
+          "repFails": 0
+        },
+        {
+          "task": "video-processing",
+          "passes": 1,
+          "repFails": 0
+        }
+      ]
+    }
+  ]
+}

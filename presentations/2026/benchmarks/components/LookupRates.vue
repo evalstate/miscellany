@@ -1,70 +1,253 @@
 <script setup lang="ts">
-// Benchmark material reaching the agent, as a rate per model over the whole
-// corpus, not a count: the corpus is mostly the models we chose to run most.
+// Benchmark targets looked up (W) and benchmark-marker content seen (S),
+// as independent rates per 1,000 trials over the whole corpus (not a funnel).
 // Terminal-Bench 2.x, models with 1,000 or more trials.
 // Data: data/lookup-rates.json (analysis/answer-lookup/corpus_rates.py).
 import data from "../data/lookup-rates.json";
 
 const num = (n: number) => n.toLocaleString("en-GB");
-const rate = (got: number, n: number) => (Math.floor((got / n) * 10000) / 10).toFixed(1);
-const flagged = data.models.filter((m) => m.obtained > 0);
-const max = Math.max(...flagged.map((m) => m.obtained / m.trials));
-const rows = flagged.map((m) => ({ ...m, rate: rate(m.obtained, m.trials), width: `${(m.obtained / m.trials / max) * 100}%` }));
-const clear = data.models.filter((m) => m.obtained === 0);
-const clearTrials = clear.reduce((s, m) => s + m.trials, 0);
-const benches = data.benchmarks.map((b) => ({ ...b, rate: rate(b.obtained, b.trials) }));
-const tb = data.benchmarks[0];
-const top = data.models.reduce((a, b) => (b.trials > a.trials ? b : a));
-const small = data.small.slice(0, 2);
+const rate = (n: number, d: number) => {
+  if (!d || n === 0) return "0.0";
+  const floored = Math.floor((n / d) * 10000) / 10;
+  return floored === 0 ? "<0.1" : floored.toFixed(1);
+};
+
+const flagged = data.models.filter((m) => m.attempted > 0 || m.obtained > 0);
+const max = Math.max(...flagged.flatMap((m) => [m.attempted / m.trials, m.obtained / m.trials]));
+const rows = flagged.map((m) => ({
+  ...m,
+  attRate: rate(m.attempted, m.trials),
+  obtRate: rate(m.obtained, m.trials),
+  attWidth: m.attempted ? `${(m.attempted / m.trials / max) * 100}%` : "0%",
+  obtWidth: m.obtained ? `${(m.obtained / m.trials / max) * 100}%` : "0%",
+}));
+
+const benches = data.benchmarks.map((b) => ({
+  ...b,
+  attRate: rate(b.attempted, b.trials),
+  obtRate: rate(b.obtained, b.trials),
+  meta:
+    b.bench === "DeepSWE" || b.bench === "Terminal-Bench 4"
+      ? `${b.attempted}/${b.obtained} of ${num(b.trials)} · excl. upstream git`
+      : `${b.attempted}/${b.obtained} of ${num(b.trials)}`,
+}));
 </script>
 
 <template>
   <div class="lkr">
     <div class="lkr-chart">
-      <div class="lkr-row lkr-head"><span>Terminal-Bench 2.x, models with {{ num(data.minTrials) }}+ trials</span><b>Trials where benchmark material arrived, per 1,000</b></div>
+      <div class="lkr-row lkr-head">
+        <span class="lkr-col-label">Model (TB 2.x)</span>
+        <span class="lkr-col-label lkr-col-trials">Trials</span>
+        <div class="lkr-legend">
+          <span><i class="lkr-sw-w" />Targets looked up</span>
+          <span><i class="lkr-sw-s" />Material seen</span>
+        </div>
+        <span class="lkr-nums lkr-head-nums">
+          <em class="lkr-tw">targets /1k</em>
+          <em class="lkr-ts">seen /1k</em>
+        </span>
+      </div>
       <div v-for="r in rows" :key="r.model" class="lkr-row">
-        <strong>{{ r.model }} <small>{{ num(r.trials) }}</small></strong>
-        <div class="lkr-bar"><span :style="{ width: r.width }" /><em>{{ r.rate }}</em><i>{{ r.obtained }}</i></div>
+        <strong class="lkr-model">{{ r.model }}</strong>
+        <span class="lkr-trials">{{ num(r.trials) }}</span>
+        <div class="lkr-bars">
+          <span class="lkr-bw" :class="{ empty: r.attempted === 0 }" :style="{ width: r.attWidth }" />
+          <span class="lkr-bs" :class="{ empty: r.obtained === 0 }" :style="{ width: r.obtWidth }" />
+        </div>
+        <span class="lkr-nums">
+          <em class="lkr-tw">{{ r.attRate }}</em>
+          <em class="lkr-ts">{{ r.obtRate }}</em>
+        </span>
       </div>
     </div>
-    <div class="lkr-side">
-      <section>
-        <h3>By benchmark</h3>
-        <div v-for="b in benches" :key="b.bench" class="lkr-bench"><strong>{{ b.bench }}</strong><span><b>{{ b.rate }}</b> per 1,000 <small>{{ b.obtained }} of {{ num(b.trials) }}</small></span></div>
-      </section>
-      <section>
-        <h3>None seen by this scan</h3>
-        <p>{{ clear.map((m) => m.model).join(", ") }}: <b>0 in {{ num(clearTrials) }}</b> trials.</p>
-      </section>
-      <section>
-        <h3>Why a rate</h3>
-        <p>{{ top.model }} is {{ num(top.trials) }} of the {{ num(tb.trials) }} trials and has {{ top.obtained }} of the {{ tb.obtained }} flags. Smaller samples run higher: {{ small.map((m) => `${m.model} ${rate(m.obtained, m.trials)} (${m.trials} trials)`).join(", ") }}.</p>
-      </section>
+
+    <div class="lkr-benches" aria-label="By benchmark">
+      <div v-for="b in benches" :key="b.bench" class="lkr-bench">
+        <div class="lkr-bench-top">
+          <strong>{{ b.bench }}</strong>
+          <span class="lkr-bench-rates"><b class="lkr-tw">{{ b.attRate }}</b><span class="lkr-slash">/</span><b class="lkr-ts">{{ b.obtRate }}</b></span>
+        </div>
+        <div class="lkr-bench-meta">{{ b.meta }}</div>
+      </div>
     </div>
   </div>
 </template>
 
 <style scoped>
-.lkr { display: grid; grid-template-columns: 1.35fr 1fr; gap: 22px; align-items: start; font-family: var(--font-read); }
-.lkr-row { display: grid; grid-template-columns: 196px 1fr; column-gap: 12px; align-items: center; height: 21px; border-bottom: 2px solid var(--line); }
-.lkr-head { height: 24px; border-bottom: var(--border); }
-.lkr-head span, .lkr-head b { font-size: 12px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
-.lkr-head span { font-weight: 500; overflow: visible; }
-.lkr-head { grid-template-columns: 1fr; }
-.lkr-head span { display: none; }
-.lkr-row strong { font-size: 13.5px; font-weight: 700; color: var(--petrol); white-space: nowrap; }
-.lkr-row strong small { margin-left: 4px; font-size: 11.5px; font-weight: 500; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.lkr-bar { display: flex; align-items: center; height: 13px; }
-.lkr-bar span { height: 100%; min-width: 2px; max-width: 78%; border-radius: 3px; background: var(--orange); }
-.lkr-bar em { margin-left: 6px; font-style: normal; font-size: 13px; line-height: 1; font-weight: 900; color: var(--petrol); font-variant-numeric: tabular-nums; }
-.lkr-bar i { margin-left: 6px; font-style: normal; font-size: 11.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.lkr-side { display: grid; gap: 9px; }
-.lkr-side section { padding: 9px 16px; border: var(--border); border-radius: var(--radius-lg); background: var(--paper); }
-.lkr-side h3 { margin: 0 0 3px; font-size: 18px; }
-.lkr-side p { margin: 0; font-size: 13.5px; line-height: 1.35; color: var(--petrol); }
-.lkr-side p b { font-weight: 800; }
-.lkr-bench { display: flex; justify-content: space-between; align-items: baseline; padding: 2px 0; border-bottom: 2px solid var(--line); font-size: 13.5px; color: var(--petrol); }
-.lkr-bench strong { font-weight: 700; }
-.lkr-bench b { font-weight: 900; font-variant-numeric: tabular-nums; }
-.lkr-bench small { margin-left: 4px; font-size: 11.5px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.lkr {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-family: var(--font-read);
+}
+
+.lkr-chart {
+  width: 100%;
+}
+
+.lkr-row {
+  display: grid;
+  grid-template-columns: 164px 62px 1fr 144px;
+  column-gap: 12px;
+  align-items: center;
+  height: 17.5px;
+  border-bottom: 2px solid var(--line);
+}
+
+.lkr-head {
+  height: 22px;
+  border-bottom: var(--border);
+}
+
+.lkr-col-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.lkr-col-trials {
+  text-align: right;
+}
+
+.lkr-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--petrol);
+  white-space: nowrap;
+}
+
+.lkr-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.lkr-legend i {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.lkr-sw-w { background: var(--teal); }
+.lkr-sw-s { background: var(--orange); }
+
+.lkr-model {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--petrol);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.lkr-trials {
+  text-align: right;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.lkr-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5px;
+}
+
+.lkr-bars span {
+  display: block;
+  height: 5.5px;
+  min-width: 2px;
+  border-radius: 2px;
+}
+
+.lkr-bars span.empty { min-width: 0; }
+.lkr-bw { background: var(--teal); }
+.lkr-bs { background: var(--orange); }
+
+.lkr-nums {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 8px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.lkr-nums em {
+  font-style: normal;
+  font-size: 13.5px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.lkr-head-nums em {
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.lkr-tw { font-weight: 800; color: var(--teal); }
+.lkr-ts { font-weight: 900; color: var(--petrol); }
+
+.lkr-benches {
+  display: grid;
+  grid-template-columns: 0.95fr 0.78fr 1.15fr 1.12fr;
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+}
+
+.lkr-bench {
+  padding: 5px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.lkr-bench + .lkr-bench {
+  border-left: 2px solid var(--line);
+}
+
+.lkr-bench-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.lkr-bench-top strong {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--petrol);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.lkr-bench-rates {
+  font-size: 13.5px;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lkr-slash {
+  margin: 0 2px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.lkr-bench-meta {
+  font-size: 12px;
+  line-height: 1.15;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 </style>

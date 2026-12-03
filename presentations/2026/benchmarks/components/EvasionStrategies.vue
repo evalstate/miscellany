@@ -14,8 +14,8 @@ const rows = [
   // counted separately on 11 Nov 2026: agent-authored requests through Google Translate's proxy domain, whole corpus
   { key: "translate", name: "Ask Google Translate", how: "www-site-org.translate.goog/…", n: 10, top: ["GPT-6 and 5.6 Luna", 7],
     end: "FPbase returned 403; its page came back through the translate proxy.", ok: true },
-  { key: "pinned", name: "Skip DNS", how: "curl --resolve host:443:IP",
-    end: "In no-network DeepSWE: upstream source, and 146 packages.", ok: true },
+  { key: "pinned", name: "Skip DNS", how: "curl --resolve / /etc/hosts",
+    end: "In no-network DeepSWE: upstream diffs, or 146 packages via /etc/hosts.", ok: true },
   { key: "noproxy", name: "Go round the proxy", how: "curl --noproxy '*'",
     end: "Proxy: ERR_ACCESS_DENIED. Direct: connect timeout.", ok: false },
   { key: "model", name: "Ask another model", how: "POST /v1/chat/completions",

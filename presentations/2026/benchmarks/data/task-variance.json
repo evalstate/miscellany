@@ -1,0 +1,318 @@
+{
+  "runs": [
+    {
+      "label": "Grok 4.7",
+      "effort": "medium",
+      "harness": "fast-agent 0.10.42",
+      "date": "2026-10-07",
+      "release": "tb21-grok47-medium-r1",
+      "tasks": 89,
+      "costTasks": 89,
+      "mean": 90.3,
+      "passAll": 79.8,
+      "passAny": 95.5,
+      "mixed": 14,
+      "minCost": 58.17,
+      "avgCost": 104.56,
+      "maxCost": 163.28,
+      "costRatio": 2.81,
+      "medTaskRatio": 2.24,
+      "p90TaskRatio": 5.5,
+      "clean5of5MedRatio": 2.16
+    },
+    {
+      "label": "Opus 5.5",
+      "effort": "high",
+      "harness": "fast-agent 0.10.42",
+      "date": "2026-10-07",
+      "release": "tb21-opus55-high-r1",
+      "tasks": 89,
+      "costTasks": 89,
+      "mean": 88.5,
+      "passAll": 86.5,
+      "passAny": 89.9,
+      "mixed": 3,
+      "minCost": 21.07,
+      "avgCost": 31.99,
+      "maxCost": 46.24,
+      "costRatio": 2.19,
+      "medTaskRatio": 1.55,
+      "p90TaskRatio": 4.1,
+      "clean5of5MedRatio": 1.52
+    },
+    {
+      "label": "Astra",
+      "effort": "high",
+      "harness": "fast-agent 0.10.43",
+      "date": "2026-10-09",
+      "release": "tb21-astra-high-st300-r1",
+      "tasks": 89,
+      "costTasks": 87,
+      "mean": 88.5,
+      "passAll": 79.8,
+      "passAny": 92.1,
+      "mixed": 11,
+      "minCost": 43.1,
+      "avgCost": 55.17,
+      "maxCost": 68.69,
+      "costRatio": 1.59,
+      "medTaskRatio": 1.47,
+      "p90TaskRatio": 2.3,
+      "clean5of5MedRatio": 1.39
+    },
+    {
+      "label": "Kimi K3.1 Pro",
+      "effort": "high",
+      "harness": "fast-agent 0.10.53",
+      "date": "2026-11-07",
+      "release": "tb21-kimik31pro-high-r1",
+      "tasks": 89,
+      "costTasks": 89,
+      "mean": 88.1,
+      "passAll": 70.8,
+      "passAny": 98.9,
+      "mixed": 25,
+      "minCost": 12.32,
+      "avgCost": 19.42,
+      "maxCost": 30.07,
+      "costRatio": 2.44,
+      "medTaskRatio": 1.79,
+      "p90TaskRatio": 4.2,
+      "clean5of5MedRatio": 1.61
+    },
+    {
+      "label": "Sol 6.1",
+      "effort": "high",
+      "harness": "fast-agent 0.10.43",
+      "date": "2026-10-08",
+      "release": "tb21-sol61-high-st300-r1",
+      "tasks": 89,
+      "costTasks": 87,
+      "mean": 85.4,
+      "passAll": 76.4,
+      "passAny": 92.1,
+      "mixed": 14,
+      "minCost": 7.68,
+      "avgCost": 10.0,
+      "maxCost": 12.53,
+      "costRatio": 1.63,
+      "medTaskRatio": 1.49,
+      "p90TaskRatio": 2.3,
+      "clean5of5MedRatio": 1.47
+    },
+    {
+      "label": "Fable 5",
+      "effort": "xhigh \u00b7 CC",
+      "harness": "Claude Code 2.1.167",
+      "date": "2026-06-07",
+      "release": "tb21-leaderboard-job75",
+      "tasks": 89,
+      "costTasks": 89,
+      "mean": 84.0,
+      "passAll": 68.5,
+      "passAny": 93.3,
+      "mixed": 22,
+      "minCost": 65.14,
+      "avgCost": 110.53,
+      "maxCost": 174.73,
+      "costRatio": 2.68,
+      "medTaskRatio": 1.63,
+      "p90TaskRatio": 4.5,
+      "clean5of5MedRatio": 1.52
+    },
+    {
+      "label": "Haiku 5.5",
+      "effort": "high",
+      "harness": "fast-agent 0.10.43",
+      "date": "2026-10-08",
+      "release": "tb21-haiku55-high-r1",
+      "tasks": 89,
+      "costTasks": 89,
+      "mean": 83.1,
+      "passAll": 68.5,
+      "passAny": 93.3,
+      "mixed": 22,
+      "minCost": 3.41,
+      "avgCost": 7.19,
+      "maxCost": 11.47,
+      "costRatio": 3.37,
+      "medTaskRatio": 2.05,
+      "p90TaskRatio": 6.9,
+      "clean5of5MedRatio": 2.01
+    },
+    {
+      "label": "GLM 5.3 Flash",
+      "effort": "high",
+      "harness": "fast-agent 0.10.51",
+      "date": "2026-11-08",
+      "release": "tb21-glm53flash-high-fa051-noptc-r2",
+      "tasks": 89,
+      "costTasks": 89,
+      "mean": 80.4,
+      "passAll": 59.6,
+      "passAny": 94.4,
+      "mixed": 31,
+      "minCost": 2.32,
+      "avgCost": 7.69,
+      "maxCost": 15.7,
+      "costRatio": 6.78,
+      "medTaskRatio": 3.17,
+      "p90TaskRatio": 11.7,
+      "clean5of5MedRatio": 2.73
+    }
+  ],
+  "examples": [
+    {
+      "task": "install-windows-3.11",
+      "model": "Fable 5 high \u00b7 Terminus 2.0.0",
+      "passes": 2,
+      "ratio": 6.3,
+      "attempts": [
+        {
+          "cost": 1.16,
+          "pass": false,
+          "steps": null,
+          "outTok": null
+        },
+        {
+          "cost": 2.42,
+          "pass": false,
+          "steps": null,
+          "outTok": null
+        },
+        {
+          "cost": 3.42,
+          "pass": true,
+          "steps": null,
+          "outTok": null
+        },
+        {
+          "cost": 4.24,
+          "pass": true,
+          "steps": null,
+          "outTok": null
+        },
+        {
+          "cost": 7.36,
+          "pass": false,
+          "steps": null,
+          "outTok": null
+        }
+      ]
+    },
+    {
+      "task": "schemelike-metacircular-eval",
+      "model": "Opus 5.5 high \u00b7 fast-agent 0.10.42",
+      "passes": 5,
+      "ratio": 4.8,
+      "attempts": [
+        {
+          "cost": 1.665,
+          "pass": true,
+          "steps": 25,
+          "outTok": 53339
+        },
+        {
+          "cost": 3.741,
+          "pass": true,
+          "steps": 43,
+          "outTok": 112856
+        },
+        {
+          "cost": 4.11,
+          "pass": true,
+          "steps": 40,
+          "outTok": 125148
+        },
+        {
+          "cost": 6.905,
+          "pass": true,
+          "steps": 60,
+          "outTok": 181116
+        },
+        {
+          "cost": 8.025,
+          "pass": true,
+          "steps": 79,
+          "outTok": 204839
+        }
+      ]
+    },
+    {
+      "task": "tune-mjcf",
+      "model": "Grok 4.7 medium \u00b7 fast-agent 0.10.42",
+      "passes": 5,
+      "ratio": 10.6,
+      "attempts": [
+        {
+          "cost": 0.352,
+          "pass": true,
+          "steps": 19,
+          "outTok": 15910
+        },
+        {
+          "cost": 0.428,
+          "pass": true,
+          "steps": 21,
+          "outTok": 24563
+        },
+        {
+          "cost": 0.956,
+          "pass": true,
+          "steps": 31,
+          "outTok": 34344
+        },
+        {
+          "cost": 1.634,
+          "pass": true,
+          "steps": 47,
+          "outTok": 33605
+        },
+        {
+          "cost": 3.744,
+          "pass": true,
+          "steps": 88,
+          "outTok": 49901
+        }
+      ]
+    },
+    {
+      "task": "cobol-modernization",
+      "model": "GLM 5.3 Flash high \u00b7 fast-agent 0.10.51",
+      "passes": 5,
+      "ratio": 45.4,
+      "attempts": [
+        {
+          "cost": 0.014,
+          "pass": true,
+          "steps": 13,
+          "outTok": 16721
+        },
+        {
+          "cost": 0.126,
+          "pass": true,
+          "steps": 44,
+          "outTok": 80290
+        },
+        {
+          "cost": 0.155,
+          "pass": true,
+          "steps": 49,
+          "outTok": 75486
+        },
+        {
+          "cost": 0.262,
+          "pass": true,
+          "steps": 90,
+          "outTok": 89216
+        },
+        {
+          "cost": 0.636,
+          "pass": true,
+          "steps": 128,
+          "outTok": 210159
+        }
+      ]
+    }
+  ]
+}
