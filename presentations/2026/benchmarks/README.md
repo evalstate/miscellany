@@ -15,6 +15,20 @@ npm run export         # PDF
 
 Restart the dev server after you edit `index.html` (font links are read at startup).
 
+### Agent Connect London · 3 December 2026
+
+Edit `slides.agent-connect-london.md` to change the London deck without affecting
+Stockholm's `slides.md`. Components, layouts, data, assets and included pages
+are shared between the two decks.
+
+```sh
+npm run dev:london     # preview on port 3031
+npm run build:london   # dist-agent-connect-london/
+```
+
+The London build is for presenting locally: it includes speaker notes and spare
+slides and is not configured for the public archive.
+
 ## Where things are
 
 | Path | What |

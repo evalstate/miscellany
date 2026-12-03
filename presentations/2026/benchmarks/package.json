@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "slidev --open slides.md",
     "build": "slidev build slides.md --base ./ --router-mode hash --out dist",
+    "dev:london": "slidev --open slides.agent-connect-london.md --port 3031",
+    "build:london": "slidev build slides.agent-connect-london.md --base ./ --router-mode hash --out dist-agent-connect-london",
     "export": "slidev export slides.md --output benchmarks.pdf",
     "format": "prettier --write slides.md style.css components/**/*.vue layouts/**/*.vue setup/**/*.ts vite.config.ts",
     "preview": "slidev build slides.md --base ./ --router-mode hash --out dist && vite preview dist --host 127.0.0.1 --port 4173",
